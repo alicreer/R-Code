@@ -1,0 +1,12 @@
+drill <- read.csv("drill(1).csv", header = TRUE)
+str(drill)
+summary(drill)
+names(drill)
+
+d1 = glm(y ~ ., family=Gamma, data=drill)
+summary(d1)
+
+d2 = glm(y ~ ., family=Gamma(link="log") , data=drill,)
+summary(d2)
+
+anova(d1, d2, test="LRT")
