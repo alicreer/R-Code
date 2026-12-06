@@ -1,0 +1,17 @@
+install.packages("GLMsData")
+library(MASS)
+data("anorexia")
+anorexia$Treat = relevel(anorexia$Treat, ref = "Cont")
+str(anorexia)
+summary(anorexia); names(anorexia)
+
+G1 = glm(Postwt ~ ., family=Gamma, data=anorexia)
+summary(G1)
+coef(G1)
+coef(summary(G1))["Prewt", ]
+
+G2 = glm(Postwt ~ 1, family=Gamma, data=anorexia)
+summary(G2)
+
+anova(G1, G2)
+anova(G1, G2, test="LRT")
