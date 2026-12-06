@@ -1,0 +1,24 @@
+set.seed(38171)
+n = 250
+X1 = rbinom(n, 1, 0.5)
+X2 = factor(sample(c("A", "B", "C"), n, replace = TRUE))
+eta = 0.8 + 0.55*X1 +
+  ifelse(X2 == "B", 0.30, ifelse(X2 == "C", -0.25, 0)) +
+  ifelse(X1 == 1 & X2 == "C", 0.35, 0)
+mu = exp(eta)
+Y = rnbinom(n, size = 2, mu = mu)
+dat = data.frame(Y, X1, X2)
+m.p = glm(Y ~ X1 + X2, data = dat, family = poisson(link = "log"))
+m.qp = glm(Y ~ X1 + X2, data = dat, family = quasipoisson(link = "log"))
+library(MASS)
+m.nb = glm.nb(Y ~ X1 + X2, data = dat, link = "log")
+m.nb.int = glm.nb(Y ~ X1 * X2, data = dat, link = "log")
+View(dat)
+summary(m.p)
+summary(m.qp)
+summary(m.nb)
+sqrt(2.68)
+plot(m.nb)
+
+summary(m.nb); summary(m.nb.int)
+anova(m.nb, m.nb.int, test="LRT")
