@@ -1,0 +1,28 @@
+set.seed(38173)
+
+n = 400
+
+X1 = runif(n, 0, 5)
+X2 = factor(sample(c("A", "B", "C"), n, replace=TRUE))
+X3 = rbinom(n, 1, 0.5)
+
+eta = 0.5 + 0.25*X1 + 0.4*X3 +
+  ifelse(X2 == "B", 0.3,
+         ifelse(X2 == "C", -0.2, 0)) +
+  0.35*X1*X3
+
+mu = exp(eta)
+
+Y = rnbinom(n, size=2.5, mu=mu)
+
+dat = data.frame(Y, X1, X2, X3)
+View(dat)
+summary(dat)
+str(dat)
+names(dat)
+
+glm.p = glm(Y ~ ., family=poisson, data=dat)
+glm.qp = glm(Y ~ ., family=quasipoisson, data=dat)
+glm.negb = glm.nb(Y ~ ., data=dat, link="log")
+
+summary(glm.p); summary(glm.qp); summary(glm.negb)
