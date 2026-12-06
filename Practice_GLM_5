@@ -1,0 +1,22 @@
+install.packages("GlmSimulatoR")
+library(GlmSimulatoR)
+set.seed(1234)
+data <- simulate_negative_binomial(
+  N = 10000, weights = c(.5, 1),
+  ancillary = 5, link = "log")
+str(data)
+summary(data)
+names(data)
+
+glm.p = glm(Y ~ X1 + X2, data = data, family = poisson)
+summary(glm.p)
+glm.qp = glm(Y ~ X1 + X2, data = data, family = quasipoisson(link = "log"))
+summary(glm.qp)
+library(MASS)
+glm.nb = glm.nb(Y ~ X1 + X2, data = data, link = "log")
+summary(glm.nb)
+
+62849/9997
+sqrt(6.4)
+
+anova(glm.p, glm.nb, test="F")
