@@ -1,0 +1,25 @@
+library(MASS)
+data("quine")
+summary(quine)
+str(quine)
+names(quine)
+
+q1 = glm(Days ~ ., family=poisson(link = "log"),
+         data=quine)
+summary(q1)
+q2 = glm(Days ~ ., family=quasipoisson(link = "log"),
+         data=quine)
+summary(q2)
+q3 = glm.nb(Days ~ ., data=quine, link="log")
+summary(q3)
+
+se.p = coef(summary(q1))[, "Std. Error"]
+se.qp = coef(summary(q2))[, "Std. Error"]
+data.frame(SE.Pois=se.p, SE.Quasi=se.qp,
+           ratio=se.qp/se.p)
+sqrt(summary(q2)$dispersion)
+
+plot(q3)
+q4 = update(q3, Days ~ .^2)
+summary(q4)
+anova(q3, q4, test="LRT")
